@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JOZI AI</title>
+  <style>
+    body {
+      margin: 0;
+      background: #090b20;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+    }
+    header {
+      padding: 18px;
+      font-size: 28px;
+      color: #a9c8ff;
+    }
+    #world {
+      width: 100%;
+      height: 60vh;
+      display: block;
+    }
+    .chat { padding: 15px; }
+    input {
+      padding: 13px;
+      width: 60%;
+      border-radius: 12px;
+    }
+    button {
+      padding: 13px;
+      border: 0;
+      border-radius: 12px;
+      background: #8b72ff;
+      color: white;
+      margin: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header>💙 JOZI AI</header>
+
+  <canvas id="world"></canvas>
+
+  <div class="chat">
+    <p>Salom, Rahmonali Cyber Daho!</p>
+    <input id="message" placeholder="JOZI ga yoz...">
+    <button>Yuborish</button>
+    <p id="reply"></p>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
