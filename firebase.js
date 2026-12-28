@@ -1,4 +1,4 @@
-
+o
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
@@ -28,7 +28,11 @@ const firebaseConfig = {
   storageBucket: "YOUR_STORAGE_BUCKET",
   messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
   appId: "YOUR_APP_ID"
-};
+};import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-ai.js";
 
 const app = initializeApp(firebaseConfig);
 
@@ -38,7 +42,13 @@ export const db = getFirestore(app);
 // Ro'yxatdan o'tish
 export function registerUser(email, password) {
   return createUserWithEmailAndPassword(auth, email, password);
-}
+}const ai = getAI(app, {
+  backend: new GoogleAIBackend()
+});
+
+export const model = getGenerativeModel(ai, {
+  model: "gemini-4-hydrogen"
+});
 
 // Hisobga kirish
 export function loginUser(email, password) {
