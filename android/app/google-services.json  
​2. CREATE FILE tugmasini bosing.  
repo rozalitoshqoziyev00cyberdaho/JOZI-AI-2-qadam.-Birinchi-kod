@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "674447800304",
+    "project_id": "jozi-ai",
+    "storage_bucket": "jozi-ai.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:674447800304:android:f6be1e0a9b70db22dc4f35",
+        "android_client_info": {
+          "package_name": "com.joziai.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzxsLGBYqgtqSUUB45s7LPTcKjot_OrV4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:674447800304:android:51ec8ff0e32e2fc9dc4f35",
+        "android_client_info": {
+          "package_name": "com.rahmonali.jozi"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzxsLGBYqgtqSUUB45s7LPTcKjot_OrV4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
