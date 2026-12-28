@@ -7,7 +7,7 @@ import {
   signInWithEmailAndPassword,
   onAuthStateChanged,
   signOut
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 import {
   getFirestore,
@@ -18,7 +18,7 @@ import {
   where,
   orderBy,
   serverTimestamp
-} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 // Firebase Console bergan config obyektini shu yerga qo'y
 const firebaseConfig = {
