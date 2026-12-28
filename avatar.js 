@@ -1,0 +1,81 @@
+
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+export function createAvatar(scene) {
+  const girl = new THREE.Group();
+
+  const skin = new THREE.MeshStandardMaterial({
+    color: 0xffd6c9,
+    roughness: 0.65
+  });
+
+  const hair = new THREE.MeshStandardMaterial({
+    color: 0xff72c8,
+    roughness: 0.6
+  });
+
+  const eye = new THREE.MeshStandardMaterial({
+    color: 0x30204d
+  });
+
+  const white = new THREE.MeshStandardMaterial({
+    color: 0xffffff
+  });
+
+  const pink = new THREE.MeshStandardMaterial({
+    color: 0xff83a9
+  });
+
+  const purple = new THREE.MeshStandardMaterial({
+    color: 0x9b78ff
+  });
+
+  function ball(x, y, z, sx, sy, sz, mat) {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(1, 32, 32),
+      mat
+    );
+    mesh.position.set(x, y, z);
+    mesh.scale.set(sx, sy, sz);
+    girl.add(mesh);
+    return mesh;
+  }
+
+  // Face
+  ball(0, 1.7, 0, 0.55, 0.68, 0.45, skin);
+
+  // Long pink hair
+  ball(0, 2.12, -0.08, 0.61, 0.5, 0.53, hair);
+  ball(-0.48, 1.35, -0.02, 0.15, 0.9, 0.18, hair);
+  ball(0.48, 1.35, -0.02, 0.15, 0.9, 0.18, hair);
+
+  // Eyes and pupils
+  for (const x of [-0.21, 0.21]) {
+    ball(x, 1.78, 0.405, 0.13, 0.17, 0.06, white);
+    ball(x, 1.78, 0.46, 0.075, 0.11, 0.035, eye);
+    ball(x - 0.02, 1.83, 0.49, 0.025, 0.03, 0.015, white);
+
+    // Eyebrows
+    ball(x, 2.02, 0.4, 0.14, 0.025, 0.035, hair);
+  }
+
+  // Nose
+  ball(0, 1.61, 0.46, 0.055, 0.075, 0.06, skin);
+
+  // Lips
+  ball(0, 1.43, 0.435, 0.12, 0.045, 0.035, pink);
+
+  // Neck
+  ball(0, 1.02, 0, 0.17, 0.25, 0.17, skin);
+
+  // Body and dress
+  ball(0, 0.48, 0, 0.42, 0.58, 0.27, purple);
+
+  // Arms
+  ball(-0.48, 0.52, 0, 0.13, 0.48, 0.14, skin);
+  ball(0.48, 0.52, 0, 0.13, 0.48, 0.14, skin);
+
+  scene.add(girl);
+  return girl;
+}
