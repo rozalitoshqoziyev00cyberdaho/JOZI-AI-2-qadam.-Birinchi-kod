@@ -22,7 +22,7 @@ import {
 
 // Firebase Console bergan config obyektini shu yerga qo'y
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
+  HIDDEN: "YOUR_API_KEY",
   authDomain: "YOUR_AUTH_DOMAIN",
   projectId: "YOUR_PROJECT_ID",
   storageBucket: "YOUR_STORAGE_BUCKET",
