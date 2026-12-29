@@ -1,4 +1,4 @@
-o
+
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
@@ -20,29 +20,30 @@ import {
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-// Firebase Console bergan config obyektini shu yerga qo'y
-const firebaseConfig = {
-  HIDDEN: "YOUR_API_KEY",
-  authDomain: "YOUR_AUTH_DOMAIN",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_STORAGE_BUCKET",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
-};import {
+import {
   getAI,
   getGenerativeModel,
   GoogleAIBackend
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-ai.js";
 
+// Firebase configuration
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "jozi-ai.firebaseapp.com",
+  projectId: "jozi-ai",
+  storageBucket: "jozi-ai.firebasestorage.app",
+  messagingSenderId: "674447800304",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+// Initialize Firebase
 const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
 export const db = getFirestore(app);
 
-// Ro'yxatdan o'tish
-export function registerUser(email, password) {
-  return createUserWithEmailAndPassword(auth, email, password);
-}const ai = getAI(app, {
+// Initialize Gemini
+const ai = getAI(app, {
   backend: new GoogleAIBackend()
 });
 
@@ -50,24 +51,31 @@ export const model = getGenerativeModel(ai, {
   model: "gemini-4-hydrogen"
 });
 
-// Hisobga kirish
+// Register
+export function registerUser(email, password) {
+  return createUserWithEmailAndPassword(auth, email, password);
+}
+
+// Login
 export function loginUser(email, password) {
   return signInWithEmailAndPassword(auth, email, password);
 }
 
-// Chiqish
+// Logout
 export function logoutUser() {
   return signOut(auth);
 }
 
-// Kirgan foydalanuvchini kuzatish
+// Watch user
 export function watchUser(callback) {
   return onAuthStateChanged(auth, callback);
 }
 
-// JOZI xotirasiga yozish
+// Save memory
 export async function saveNote(text) {
-  if (!auth.currentUser) throw new Error("Avval tizimga kiring");
+  if (!auth.currentUser) {
+    throw new Error("Avval tizimga kiring");
+  }
 
   return addDoc(collection(db, "notes"), {
     text,
@@ -76,9 +84,11 @@ export async function saveNote(text) {
   });
 }
 
-// JOZI xotirasini o'qish
+// Load memory
 export async function loadNotes() {
-  if (!auth.currentUser) throw new Error("Avval tizimga kiring");
+  if (!auth.currentUser) {
+    throw new Error("Avval tizimga kiring");
+  }
 
   const q = query(
     collection(db, "notes"),
@@ -87,8 +97,10 @@ export async function loadNotes() {
   );
 
   const snapshot = await getDocs(q);
+
   return snapshot.docs.map(doc => ({
     id: doc.id,
     ...doc.data()
   }));
 }
+
