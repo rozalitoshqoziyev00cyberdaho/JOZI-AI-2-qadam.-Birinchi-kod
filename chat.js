@@ -2,11 +2,17 @@
 import { model } from "./firebase.js";
 import { detectMood } from "./mood.js";
 import { remember, getMemories } from "./memory.js";
+import { speakUzbek } from "./voice.js";
 
 export function setupChat() {
   const input = document.getElementById("message");
   const reply = document.getElementById("reply");
   const button = document.querySelector(".chat button");
+
+  if (!input || !reply || !button) {
+    console.error("JOZI chat elements not found");
+    return;
+  }
 
   const chat = model.startChat({
     history: []
@@ -17,24 +23,23 @@ export function setupChat() {
     if (!message) return;
 
     input.value = "";
-    reply.textContent = "JOZI is thinking...";
+    reply.textContent = "JOZI o'ylayapti...";
+
+    button.disabled = true;
 
     try {
       const mood = detectMood(message);
 
-      let memoryNotice = "";
-
-      // Save information only when the user explicitly asks.
       if (/eslab qol/i.test(message)) {
         const note = message.replace(/eslab qol[:\s-]*/i, "").trim();
 
         if (note) {
-          memoryNotice = await remember(note);
+          await remember(note);
         }
       }
 
-      // Load previously saved memories.
       const memories = await getMemories();
+
       const memoryContext = memories
         .map(item => item.text)
         .filter(Boolean)
@@ -42,6 +47,9 @@ export function setupChat() {
         .join("\n");
 
       const prompt = `
+You are JOZI, a friendly, smart and playful female AI.
+You speak naturally in Uzbek.
+
 User mood: ${mood}
 
 Saved memories:
@@ -50,24 +58,23 @@ ${memoryContext || "No saved memories yet."}
 User message:
 ${message}
 
-Respond naturally in Uzbek.
-Use relevant saved memories when helpful.
-Do not repeat the same answer unnecessarily.
+Answer naturally and clearly in Uzbek.
+Avoid repeating previous answers.
 `;
 
       const result = await chat.sendMessage(prompt);
       const answer = result.response.text();
 
       reply.textContent = answer;
-
-      if (memoryNotice) {
-        console.log(memoryNotice);
-      }
+      speakUzbek(answer);
 
     } catch (error) {
       console.error("JOZI Chat Error:", error);
+
       reply.textContent =
-        "JOZI Gemini bilan bog'lana olmadi. Firebase sozlamalarini tekshirish kerak.";
+        "Kechirasan, Gemini bilan bog'lanishda xatolik yuz berdi.";
+    } finally {
+      button.disabled = false;
     }
   }
 
@@ -79,3 +86,4 @@ Do not repeat the same answer unnecessarily.
     }
   });
 }
+
