@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JOZI AI</title>
+</head>
+<body>
+  <header>💙 JOZI AI</header>
+  <canvas id="world"></canvas>
+
+  <div class="chat">
+    <p>Salom!</p>
+    <input id="message" placeholder="JOZI ga yoz...">
+    <button>Yuborish</button>
+    <p id="reply"></p>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
