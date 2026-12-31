@@ -1,0 +1,95 @@
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  getDocs,
+  query,
+  where,
+  orderBy,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+import {
+  getAI,
+  getGenerativeModel,
+  GoogleAIBackend
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-ai.js";
+
+const firebaseConfig = {
+  apiKey: "BU_YERGA_API_KEY",
+  authDomain: "jozi-ai.firebaseapp.com",
+  projectId: "jozi-ai",
+  storageBucket: "jozi-ai.firebasestorage.app",
+  messagingSenderId: "674447800304",
+  appId: "BU_YERGA_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+
+export const auth = getAuth(app);
+export const db = getFirestore(app);
+
+const ai = getAI(app, {
+  backend: new GoogleAIBackend()
+});
+
+export const model = getGenerativeModel(ai, {
+  model: "gemini-2.5-flash"
+});
+
+export function registerUser(email, password) {
+  return createUserWithEmailAndPassword(auth, email, password);
+}
+
+export function loginUser(email, password) {
+  return signInWithEmailAndPassword(auth, email, password);
+}
+
+export function logoutUser() {
+  return signOut(auth);
+}
+
+export function watchUser(callback) {
+  return onAuthStateChanged(auth, callback);
+}
+
+export async function saveNote(text) {
+  if (!auth.currentUser) {
+    throw new Error("Avval tizimga kiring");
+  }
+
+  return addDoc(collection(db, "notes"), {
+    text,
+    uid: auth.currentUser.uid,
+    createdAt: serverTimestamp()
+  });
+}
+
+export async function loadNotes() {
+  if (!auth.currentUser) {
+    throw new Error("Avval tizimga kiring");
+  }
+
+  const q = query(
+    collection(db, "notes"),
+    where("uid", "==", auth.currentUser.uid),
+    orderBy("createdAt", "desc")
+  );
+
+  const snapshot = await getDocs(q);
+
+  return snapshot.docs.map(doc => ({
+    id: doc.id,
+    ...doc.data()
+  }));
+}
